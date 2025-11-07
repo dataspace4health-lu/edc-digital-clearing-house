@@ -43,7 +43,7 @@ app.get(`${basePath}/health`, (req: Request, res: Response) => {
   });
 });
 
-app.use("/", clearingHouseRoutes);
+app.use(basePath, clearingHouseRoutes);
 
 // Swagger
 setupSwagger(app);

@@ -11,6 +11,7 @@ RUN npm ci
 # Copy source code and config files
 COPY ./src ./src
 COPY ./tsconfig.json ./
+COPY ./.env* ./
 
 # Build the application and remove dev dependencies
 RUN npm run build && npm prune --omit=dev

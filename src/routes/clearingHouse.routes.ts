@@ -5,7 +5,7 @@ const router = Router();
 
 /**
  * @swagger
- * /clearing-house/audit:
+ * /audit:
  *   post:
  *     summary: Create a new clearing house audit
  *     description: Processes a clearing house audit with data user, data holder, timestamp, and action information
@@ -69,6 +69,6 @@ const router = Router();
  *       500:
  *         description: Internal server error
  */
-router.post("/clearing-house/audit", createClearingHouseEntry);
+router.post("/audit", createClearingHouseEntry);
 
 export default router;
