@@ -5,7 +5,7 @@ import { BASE_PATH } from "./loader";
 
 export const setupSwagger = (app: Express) => {
   const basePath = BASE_PATH || "";
-  
+
   const options = {
     definition: {
       openapi: "3.0.0",
@@ -25,7 +25,7 @@ export const setupSwagger = (app: Express) => {
       "./src/routes/*.ts",
       "./dist/routes/*.js",
       __dirname + "/../routes/*.ts",
-      __dirname + "/../routes/*.js"
+      __dirname + "/../routes/*.js",
     ],
   };
 
