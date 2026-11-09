@@ -1,22 +1,34 @@
 # EDC Digital Clearing House
 
-A lightweight **Node.js + Express.js + TypeScript** REST API that logs and audits all transaction events between EDC participants — covering both contract negotiations and data transfers — into a **PostgreSQL** database.
+A lightweight Node.js, Express.js and TypeScript REST API that stores transaction-event records reported by EDC participants in a PostgreSQL database. Events can represent contract negotiation and data transfer state changes.
 
 ## Overview
 
-The Digital Clearing House acts as an immutable audit log for the EDC dataspace. Every time two participants interact (negotiate a contract or transfer data), the dashboard calls this service to record the event. Operators can then query the full history via the REST API or view it directly in the EDC Federator Dashboard.
+The Digital Clearing House stores transaction-event records for the dataspace. When configured, participant Control Plane extensions report contract negotiation and transfer state changes asynchronously through the REST API.
+
+Reporting is best-effort and does not block the underlying EDC transaction. Records are not cryptographically signed, and the service does not provide an immutable, tamper-evident or complete forensic audit log.
+
+The service is designed to receive transaction metadata, not dataset payloads. Operators can query recorded events through the REST API, subject to the deployment's access controls.
 
 ## Architecture
 
 ```
-EDC Dashboard (Angular)
-     │
-     │  POST /api/clearing-house/entries
-     ▼
-Digital Clearing House (Express API)
-     │
-     ▼
-PostgreSQL (clearing_entries table)
+EDC Participant Control Plane
+  (optional Clearing House extension)
+              |
+              | Asynchronous HTTP POST
+              v
+DS4H Digital Clearing House
+       (Express REST API)
+              |
+              v
+          PostgreSQL
+
+Authorized operators
+              |
+              | REST API queries
+              v
+DS4H Digital Clearing House
 ```
 
 ## Data Model
@@ -58,7 +70,7 @@ Each clearing entry captures:
 | `POST` | `/api/clearing-house/entries` | Log a new transaction event |
 | `GET` | `/api/clearing-house/entries` | List entries (with filters & pagination) |
 | `GET` | `/api/clearing-house/entries/:id` | Get a single entry by UUID |
-| `GET` | `/api/clearing-house/transactions/:transactionId` | Full event trail for one transaction |
+| `GET` | `/api/clearing-house/transactions/:transactionId` | Recorded event entries for one transaction |
 
 ### POST /api/clearing-house/entries
 
